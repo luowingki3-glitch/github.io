@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Exchange Skills, Transform Lives</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #5a7d7c; /* 淡墨绿色 */
+            --secondary-color: #7a9e9d; /* 稍亮的墨绿色 */
+            --accent-color: #ff914d; /* 橙色作为强调色 */
+            --dark-color: #2c3e50;
+            --light-color: #f7f9fc;
+            --gray-color: #95a5a6;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Navigation Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .auth-buttons button {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .login-btn {
+            background: transparent;
+            color: var(--dark-color);
+            margin-right: 10px;
+            border: 1px solid var(--primary-color);
+        }
+        
+        .register-btn {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .auth-buttons button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section Styles */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            background: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #ff7a33;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* User Cards Styles */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 30px;
+            font-size: 32px;
+            color: var(--dark-color);
+        }
+        
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .profile-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .profile-info {
+            padding: 20px;
+        }
+        
+        .profile-name {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .profile-details {
+            color: var(--gray-color);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .tag {
+            background: var(--light-color);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--dark-color);
+        }
+        
+        .skill-section {
+            margin-bottom: 15px;
+        }
+        
+        .skill-section h4 {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--primary-color);
+        }
+        
+        .profile-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .profile-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .connect-btn {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .view-btn {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        /* Filter Styles */
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .filter-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin: 20px 0;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">SkillSwap</div>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Discover</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Help</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="login-btn">Login</button>
+                    <button class="register-btn">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Swap Skill, Swap Ulife</h1>
+            <p>Connect with fellow students to exchange knowledge and skills. Learn what you need, teach what you know.</p>
+            <button class="cta-button">Get Started</button>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <div class="container">
+        <div class="filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="year">Year</label>
+                    <select id="year">
+                        <option value="">Any</option>
+                        <option value="year1">Year 1</option>
+                        <option value="year2">Year 2</option>
+                        <option value="year3">Year 3</option>
+                        <option value="year4">Year 4</option>
+                        <option value="year5">Year 5</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="location">Location</label>
+                    <select id="location">
+                        <option value="">Any</option>
+                        <option value="hongkong">Hong Kong</option>
+                        <option value="mainland">Mainland</option>
+                        <option value="overseas">Overseas</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="education">Education Level</label>
+                    <select id="education">
+                        <option value="">Any</option>
+                        <option value="undergraduate">Undergraduate</option>
+                        <option value="postgraduate">Postgraduate</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="major">Major</label>
+                    <select id="major">
+                        <option value="">Any</option>
+                        <option value="business">Business</option>
+                        <option value="art">Art</option>
+                        <option value="science">Science</option>
+                        <option value="social-science">Social Science</option>
+                        <option value="architecture">Architecture</option>
+                        <option value="engineering">Engineering</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="university">University</label>
+                    <select id="university">
+                        <option value="">Any</option>
+                        <option value="hku">HKU</option>
+                        <option value="cuhk">CUHK</option>
+                        <option value="hkust">HKUST</option>
+                        <option value="eduhk">EDUHK</option>
+                        <option value="bu">BU</option>
+                        <option value="cityu">CityU</option>
+                        <option value="polyu">PolyU</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="skill">Skill to Exchange</label>
+                    <input type="text" id="skill" placeholder="e.g. Python, Photography">
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button class="profile-btn" style="background: #ddd;">Reset</button>
+                <button class="profile-btn connect-btn">Filter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profiles -->
+    <div class="container">
+        <h2 class="section-title">Featured Members</h2>
+        <div class="profiles-grid">
+            <!-- Profile Card 1 -->
+            <div class="profile-card">
+                <div class="profile-img" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                <div class="profile-info">
+                    <h3 class="profile-name">Alex Wong, Year 3</h3>
+                    <p class="profile-details">Business · HKU</p>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Can Teach:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Financial Modeling</span>
+                            <span class="tag">Excel</span>
+                            <span class="tag">Public Speaking</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Want to Learn:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Data Visualization</span>
+                            <span class="tag">Web Design</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="profile-btn connect-btn">Connect</button>
+                        <button class="profile-btn view-btn">View Profile</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Card 2 -->
+            <div class="profile-card">
+                <div class="profile-img" style="background-image: url('https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                <div class="profile-info">
+                    <h3 class="profile-name">Sophia Chen, Year 2</h3>
+                    <p class="profile-details">Art · CUHK</p>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Can Teach:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Digital Painting</span>
+                            <span class="tag">Photography</span>
+                            <span class="tag">Adobe Illustrator</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Want to Learn:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">UI/UX Design</span>
+                            <span class="tag">Animation</span>
+                            <span class="tag">Marketing</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="profile-btn connect-btn">Connect</button>
+                        <button class="profile-btn view-btn">View Profile</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Card 3 -->
+            <div class="profile-card">
+                <div class="profile-img" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                <div class="profile-info">
+                    <h3 class="profile-name">Daniel Lee, Year 4</h3>
+                    <p class="profile-details">Engineering · HKUST</p>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Can Teach:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Python Programming</span>
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">CAD Design</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Want to Learn:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Business Strategy</span>
+                            <span class="tag">Investment</span>
+                            <span class="tag">Graphic Design</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="profile-btn connect-btn">Connect</button>
+                        <button class="profile-btn view-btn">View Profile</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Card 4 -->
+            <div class="profile-card">
+                <div class="profile-img" style="background-image: url('https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                <div class="profile-info">
+                    <h3 class="profile-name">Emma Liu, Year 3</h3>
+                    <p class="profile-details">Social Science · CityU</p>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Can Teach:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Research Methods</span>
+                            <span class="tag">Academic Writing</span>
+                            <span class="tag">Mandarin</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Want to Learn:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Data Analysis</span>
+                            <span class="tag">Public Policy</span>
+                            <span class="tag">Video Editing</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="profile-btn connect-btn">Connect</button>
+                        <button class="profile-btn view-btn">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Card 5 -->
+            <div class="profile-card">
+                <div class="profile-img" style="background-image: url('https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                <div class="profile-info">
+                    <h3 class="profile-name">Olivia Zhang, Year 2</h3>
+                    <p class="profile-details">Science · HKU</p>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Can Teach:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Laboratory Techniques</span>
+                            <span class="tag">Statistics</span>
+                            <span class="tag">Scientific Writing</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Want to Learn:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Bioinformatics</span>
+                            <span class="tag">Python for Science</span>
+                            <span class="tag">Science Communication</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="profile-btn connect-btn">Connect</button>
+                        <button class="profile-btn view-btn">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Card 6 -->
+            <div class="profile-card">
+                <div class="profile-img" style="background-image: url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                <div class="profile-info">
+                    <h3 class="profile-name">Michael Brown, Year 4</h3>
+                    <p class="profile-details">Architecture · PolyU</p>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Can Teach:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">3D Modeling</span>
+                            <span class="tag">Architectural Design</span>
+                            <span class="tag">AutoCAD</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Want to Learn:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Sustainable Design</span>
+                            <span class="tag">Project Management</span>
+                            <span class="tag">VR/AR Applications</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="profile-btn connect-btn">Connect</button>
+                        <button class="profile-btn view-btn">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Card 7 -->
+            <div class="profile-card">
+                <div class="profile-img" style="background-image: url('https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                <div class="profile-info">
+                    <h3 class="profile-name">Jessica Wang, Year 1</h3>
+                    <p class="profile-details">Engineering · HKUST</p>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Can Teach:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">C++ Programming</span>
+                            <span class="tag">Mathematics</span>
+                            <span class="tag">Technical Drawing</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Want to Learn:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Robotics</span>
+                            <span class="tag">AI Applications</span>
+                            <span class="tag">Entrepreneurship</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="profile-btn connect-btn">Connect</button>
+                        <button class="profile-btn view-btn">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Card 8 -->
+            <div class="profile-card">
+                <div class="profile-img" style="background-image: url('https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="profile-info">
+                    <h3 class="profile-name">David Chen, Year 3</h3>
+                    <p class="profile-details">Business · CUHK</p>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Can Teach:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Market Analysis</span>
+                            <span class="tag">Business Planning</span>
+                            <span class="tag">Negotiation Skills</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>Skills I Want to Learn:</h4>
+                        <div class="profile-tags">
+                            <span class="tag">Data Analytics</span>
+                            <span class="tag">Digital Marketing</span>
+                            <span class="tag">Leadership</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="profile-btn connect-btn">Connect</button>
+                        <button class="profile-btn view-btn">View Profile</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Team</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help Center</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Success Stories</h3>
+                    <ul>
+                        <li><a href="#">Member Stories</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Media</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 SkillSwap. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Connect button click effect
+            const connectButtons = document.querySelectorAll('.connect-btn');
+            connectButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.textContent === 'Connect') {
+                        this.textContent = 'Connected';
+                        this.style.background = '#95a5a6';
+                    } else {
+                        this.textContent = 'Connect';
+                        this.style.background = 'var(--primary-color)';
+                    }
+                });
+            });
+            
+            // Register button click effect
+            const registerButtons = document.querySelectorAll('.register-btn, .cta-button');
+            registerButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Registration feature not implemented. This is a demo page.');
+                });
+            });
+            
+            // Login button click effect
+            const loginButtons = document.querySelectorAll('.login-btn');
+            loginButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Login feature not implemented. This is a demo page.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
